@@ -20,7 +20,7 @@ Steps:
 
 2. Find the disk file: `*.hds`
    ```
-   # run this command with in the 'pvm' dir
+   # run this command with in the 'parallels' dir
    find . -name '*.hds'
 
    # example result: ./Ubuntu Server 20.04.pvm/harddisk1.hdd/harddisk1.hdd.0.{5fbaabe3-6958-40ff-92a7-860e329aab41}.hds
