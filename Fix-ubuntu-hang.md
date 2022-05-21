@@ -1,6 +1,6 @@
 This seems to be the problem with the box. I tried to solve this problem locally.
 
-1. use `nc` to connect to the serial port (See Debug part of the readme)
+1. use `nc` to connect to the serial port (See [Debug](https://github.com/ppggff/vagrant-qemu#debug) part of the readme)
     ```
     #  get the id of this virtual machine  
     cat .vagrant/machines/default/qemu/id
