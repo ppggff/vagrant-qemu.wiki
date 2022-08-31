@@ -9,3 +9,6 @@ Box:
 
 Ubuntu:
 * [[Fix ubuntu hang|fix-ubuntu-hang]]
+
+CentOS:
+* [[Build the centos-7-aarch64-2009-4K box|build-cenos-7-aarch64-2009-4k]]
