@@ -1,4 +1,4 @@
-The basic steps are:
+## The basic steps are:
 1. Build a kernel with 4K page size to be compatible with apple m1
    (CentOS 7 also need a small patch, it's based on kernel commits
     "Revert "arm64: Remove unnecessary ISBs from set_{pte, pmd, pud}")
@@ -25,6 +25,7 @@ Sorry I didn't remember so many details, there are some notes, hope it will help
     * post-processor "shell-local" to prepare `metadata.json` and `box.img`
     * use post-processor "vagrant" and 'provider_override = "lxc"' to build the box
 
+## script
 At last is the recored script about compile the kernel, it may not complete,
 use it as a hint.
 
@@ -118,4 +119,42 @@ yum localinstall kernel-*.rpm # with root
 
 # check
 grub2-editenv list
+```
+
+## the patch
+
+CentOS 7 also need a small patch, it's based on kernel commits
+    "Revert "arm64: Remove unnecessary ISBs from set_{pte, pmd, pud}"
+
+```
+--- a/arch/arm64/include/asm/pgtable.h
++++ b/arch/arm64/include/asm/pgtable.h
+@@ -229,8 +229,10 @@
+     * Only if the new pte is valid and kernel, otherwise TLB maintenance
+     * or update_mmu_cache() have the necessary barriers.
+     */
+-   if (pte_valid_not_user(pte))
++   if (pte_valid_not_user(pte)) {
+        dsb(ishst);
++       isb();
++   }
+ }
+
+ extern void __sync_icache_dcache(pte_t pteval);
+@@ -470,6 +472,7 @@
+
+    WRITE_ONCE(*pmdp, pmd);
+    dsb(ishst);
++   isb();
+ }
+
+ static inline void pmd_clear(pmd_t *pmdp)
+@@ -526,6 +529,7 @@
+
+    WRITE_ONCE(*pudp, pud);
+    dsb(ishst);
++   isb();
+ }
+
+ static inline void pud_clear(pud_t *pudp)
 ```
