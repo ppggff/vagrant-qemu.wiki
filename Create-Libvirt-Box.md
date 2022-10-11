@@ -32,7 +32,7 @@ Steps:
 
 Notes:
 * Each box contains a default `Vagrantfile`, you can change it by:
-  * Provide the third argument to add more info to the default `Vagrantfile`
+  * Provide the third argument (path to the addition config file) to add more info to the default `Vagrantfile` (see `create_box.sh` for detail)
   * Edit the `create_box.sh` directly to change the default `Vagrantfile`
 * You may need to check the original default `Vagrantfile` with the source box (you can find it by `find ~/.vagrant.d -name Vagrantfile`)
 * In the default `Vagrantfile`, all parts related to libvirt will be ignored by this vagrant-qemu provider
